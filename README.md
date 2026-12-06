@@ -12,12 +12,12 @@ a rule with the reason for it. It tells an agent how to
   value, panics only on broken invariants;
 - keep dependencies pointing inward (ports and adapters) and keep hot paths on the dependency's own representation;
 - turn the plan's user stories and acceptance criteria into Gherkin `.feature` files before the code, run by the
-  prescribed runner (Karate, cucumber-rs, cucumber-js, cucumber-js with Playwright, behave) against the built artifact;
+  prescribed runner (Karate for HTTP APIs and web UIs, cucumber-rs, cucumber-js, behave) against the built artifact;
 - specify behaviour by user story, test the shipped artifact as a black box in its real runtime, and hold two
   coverage gates at 100% of lines, black box and white box;
 - be performance-aware by default: a pinned reference, instruction counts for decisions, baselines before and after
   every change, warn and fail gates;
-- build UIs with atomic design, Storybook stories for every state, Playwright tests that select only by
+- build UIs with atomic design, Storybook stories for every state, Karate UI features that select only by
   `data-testid`, and accessible roles and labels;
 - review a change against eight clean-code principles (SRP, DRY, NAMING, COUPLING, DEAD, KISS, BOUNDARY, PANIC) and
   tag what remains as scored `TODO: clean-code` markers, cleared one per pass;
@@ -36,7 +36,7 @@ a rule with the reason for it. It tells an agent how to
 Four skills that work as one: plan, build, review, and the coordination that delegates them.
 
 - [fd-plan](https://github.com/flying-dice/fd-plan-skill): what to build: product requirements, user stories, acceptance criteria, designs and decisions in a linked requirements vault.
-- [fd-build](https://github.com/flying-dice/fd-build-skill) (this skill): how to build it: the coding standard, per-language rules, testing and coverage, performance, and UIs with atomic design, Storybook, Playwright and `data-testid`s.
+- [fd-build](https://github.com/flying-dice/fd-build-skill) (this skill): how to build it: the coding standard, per-language rules, testing and coverage, performance, and UIs with atomic design, Storybook, Karate v2 UI specs and `data-testid`s.
 - [fd-review](https://github.com/flying-dice/fd-review-skill): whether it is ready: one checklist for the author and the reviewer of a pull or merge request, reporting only high-value findings.
 - [fd-coordinate](https://github.com/flying-dice/fd-coordinate-skill): how to run it: the main thread coordinates and delegates plan, build and review to workers in fresh, isolated contexts.
 

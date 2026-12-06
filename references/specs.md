@@ -52,9 +52,9 @@ features/*.feature      the executable spec, one file per need
 | The capability's surface | Runner |
 | --- | --- |
 | An HTTP API, whatever it is written in | Karate (no step code: its steps are HTTP) |
+| A web UI | Karate v2 UI (no step code: its steps drive the built app in Chrome and select by `data-testid`, [UI](ui.md)) |
 | A Rust crate, library or binary | cucumber-rs |
 | A TypeScript or JavaScript package or CLI | cucumber-js (`@cucumber/cucumber`, TypeScript via tsx) |
-| A web UI | cucumber-js, with steps driving the built app through Playwright and selecting by `data-testid` ([UI](ui.md)) |
 | A Python package or CLI | behave |
 
 Choose by the surface a user touches, not the language it is written in. A Rust service whose users call it over HTTP
@@ -136,7 +136,8 @@ question: a user can reach it (a story is missing) or no user can (delete the co
   alike. If the spec needs a toolchain image or services, the command brings them.
 - **Strict runs.** An undefined, pending or skipped step fails the run: `fail_on_skipped()` in cucumber-rs (without it
   an undefined step is skipped and the run passes); cucumber-js is strict by default, so never pass `--no-strict`;
-  Karate and behave fail on an undefined step as they are, so never tag a Karate scenario `@ignore` or pass behave a
+  Karate and behave fail on an undefined step as they are (a Karate step is code: a step it cannot parse or an
+  element it cannot find fails the scenario), so never tag a Karate scenario `@ignore` or pass behave a
   `--tags` filter that drops scenarios.
 - **In CI**, on every push and pull request, against the artifact that ships, on each platform it ships for, blocking
   the merge. Publish the report and the coverage to the job summary. A tag may move a scenario to another job, but

@@ -1,6 +1,6 @@
 ---
 name: fd-build
-description: Build code the flying-dice way, in any language (Rust, TypeScript, Luau/Lua, Svelte and others). Starts by turning the plan's user stories and acceptance criteria into Gherkin .feature files run against the built artifact as a black box, then one source of truth, fully typed APIs, typed errors, 100% line coverage measured black box and white box, performance baselines with warn/fail gates, atomic-design UIs with Storybook stories and Playwright steps that select by data-testid, and a scored clean-code review. Use when writing or changing code or .feature files, adding a UI component, setting up tests, specs, CI or benchmarks, or reviewing a change before pushing.
+description: Build code the flying-dice way, in any language (Rust, TypeScript, Luau/Lua, Svelte and others). Starts by turning the plan's user stories and acceptance criteria into Gherkin .feature files run against the built artifact as a black box, then one source of truth, fully typed APIs, typed errors, 100% line coverage measured black box and white box, performance baselines with warn/fail gates, atomic-design UIs with Storybook stories and Karate UI specs that select by data-testid, and a scored clean-code review. Use when writing or changing code or .feature files, adding a UI component, setting up tests, specs, CI or benchmarks, or reviewing a change before pushing.
 ---
 
 # fd-build
@@ -21,7 +21,7 @@ detail. Read only the references the change touches.
 4. **Make the change** in the project's idiom, smallest unit first: build and test the one package, crate or module
    that holds the change while iterating, and run the whole-repository checks once at the end.
 5. **Check it:** format, lint with warnings as errors, typecheck, both coverage gates, the black-box spec, the
-   performance comparison, drift checks on generated files, and for a UI the stories and the Playwright suite.
+   performance comparison, drift checks on generated files, and for a UI the stories and the Karate UI features.
 6. **Review it** against the clean-code principles and tag what remains. [Review](references/review.md) Before
    asking for review, self-review the change with the `fd-review` skill, the same checklist reviewers use.
 7. **Report it** faithfully: what changed and why, the checks run and their results, coverage figures, performance
@@ -73,8 +73,8 @@ Avoid per-item conversion overhead. [Performance](references/performance.md)
 
 Components are atoms, molecules, organisms, templates and pages; a level uses only lower levels, and atoms and
 molecules hold no business logic. Every component has Storybook stories for each state a person can meet (empty,
-loading, error, populated, disabled, longest content): the stories are its spec and its catalogue. Playwright tests
-behaviour and selects elements only by `data-testid`, never by text, CSS class or DOM shape; every interactive
+loading, error, populated, disabled, longest content): the stories are its spec and its catalogue. Karate UI features
+test behaviour and select elements only by `data-testid`, never by text, CSS class or DOM shape; every interactive
 element and assertion target has a test id, and roles and labels for accessibility beside it. [UI](references/ui.md)
 
 ### Measure, verify, report

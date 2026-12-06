@@ -23,7 +23,7 @@
 
 - CI runs on every push and pull request: the DRY and pin checks first, then format, lint (warnings as errors),
   typecheck, unit tests with the white-box gate, the black-box spec with its gate, drift checks for generated files,
-  performance gates, and for a UI the Storybook build, test-id guard and Playwright suite.
+  performance gates, and for a UI the Storybook build, test-id guard and Karate UI features.
 - **Green on one commit before releasing it.** A release is cut from a commit whose full CI run passed, not from a
   commit whose pieces passed separately.
 - **Tags only on green main.** Release tags point at commits on the main branch that passed CI. Never tag a branch,

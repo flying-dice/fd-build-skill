@@ -38,7 +38,7 @@ spec (what states it has and how each looks) and the team's visual catalogue.
 - Stories are fed through props and fake dependencies only. No story reaches a running server, the network or real
   time; freeze the clock and seed any randomness.
 - Add **interaction tests** (`play` functions) where behaviour matters at the component level: open, type, submit,
-  see the result. They select by test id, like Playwright.
+  see the result. They select by test id, like the Karate UI features.
 - Run the accessibility addon (axe) on every story and treat its violations as failures.
 - Build Storybook in CI; a story that fails to render fails the build.
 
@@ -89,35 +89,30 @@ headless browser and fails on each interactive element without a `data-testid`, 
 Exempt only what you do not own (Storybook's own chrome, a toast library's container, hidden inputs that primitives
 mirror state into), named in the script.
 
-## Playwright for behaviour
+## Karate UI for behaviour
 
-Playwright drives the built app in a real browser for end-to-end behaviour. The product's user stories are `.feature`
-files made from the plan ([Executable specs](specs.md)); their steps use Playwright against the shipped build served
-the way users get it ([setup](spec-frameworks.md#cucumber-js-with-playwright-web-uis)). The Gherkin stays in the
-user's words; test ids appear only in the step code.
+Karate v2 drives the built app in a real browser (headless Chrome over the DevTools protocol) for end-to-end behaviour,
+with the same jar and launcher as the product's HTTP API features. The product's user stories are `.feature` files made
+from the plan ([Executable specs](specs.md)); they run against the shipped build served the way users get it
+([setup](spec-frameworks.md#karate-v2-ui-web-uis)). The scenario title and the story stay in the user's words; the
+test ids appear in the steps, through one helper.
 
-- Select with `page.getByTestId()` only (Playwright's default test id attribute is `data-testid`; do not change it).
-  No `page.locator('.class')`, no `getByText` to find, no XPath, no `nth-child`.
-- Use web-first assertions (`await expect(locator).toHaveText(...)`, `toBeVisible`, `toHaveAttribute`) that wait; no
-  fixed sleeps.
-- Each scenario sets up its own data through the app's API or fixtures and does not depend on another test's leftovers.
-- Run in CI with traces on first retry, and keep the trace and screenshot of a failure as artifacts.
+- Select with `[data-testid="id"]` only, through a single `t(id)` helper in `karate-config.js`. No `#id`, no class, no
+  XPath, no `nth-child`, no wildcard `{tag}Text` locators (they find by text).
+- Wait for what you read: `waitFor(t('page'))`, `waitForText(t('status'), 'ready')`, `waitUntil("js")`; no fixed
+  sleeps. Element steps already wait for the element to exist.
+- Each scenario sets up its own data through the app's API or fixtures, with a unique name, and does not depend on
+  another test's leftovers.
+- Run in CI headless, and keep the Karate report (`target/karate-reports`) of a failed run as an artifact.
 - Cover each state the stories cover that a user can reach end to end, and the journeys across pages.
 
 ```gherkin
+@ac-1
 Scenario: A person accepts a held release
-  Given the release "v1.2.0" of "notes" is held for approval
-  When I accept the held release "v1.2.0"
-  Then release "v1.2.0" is live
-```
-
-```ts
-When('I accept the held release {string}', async function (tag: string) {
-  await this.page.getByTestId(`releases-row-${slug(tag)}-accept`).click();
-});
-Then('release {string} is live', async function (tag: string) {
-  await expect(this.page.getByTestId(`releases-row-${slug(tag)}`)).toHaveAttribute('data-live', 'true');
-});
+  * call read('support/hold-release.feature') { project: 'notes', tag: 'v1.2.0' }
+  Given driver baseUrl + '/#/projects/notes'
+  When click(t('releases-row-v1-2-0-accept'))
+  Then waitForText(t('releases-row-v1-2-0-state'), 'live')
 ```
 
 ## Accessibility alongside test ids

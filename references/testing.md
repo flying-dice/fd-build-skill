@@ -8,7 +8,7 @@ implementation you happen to have; writing them per story tests the promise, and
 
 - Write or change the story first, run it and see it fail, then implement.
 - The stories are `.feature` files made from the plan's acceptance criteria, with the runner, layout and step rules
-  in [Executable specs](specs.md). For a UI, the features drive the built app through Playwright, and the component
+  in [Executable specs](specs.md). For a UI, the features drive the built app in a browser with Karate UI, and the component
   stories in Storybook specify each component's states ([UI](ui.md)).
 - **Complete stories exercise every line.** When the black-box gate below finds an unrun line, either a story is
   missing (add it) or the line serves nobody (delete it). Do not keep defensive branches nothing can reach.
@@ -55,7 +55,7 @@ CI holds both on every change. A gate under 100% fails the change; it is not a n
 - Start from the tool's per-instantiation or per-line missed list, not the summary percentage.
 
 Tools, as examples: `cargo llvm-cov` (Rust, both gates: `--lib` for units, an instrumented build for the black box),
-`c8`/`v8` or `istanbul` via Vitest or Playwright (TypeScript), `luacov` (Lua).
+`c8`/`v8` or `istanbul` via Vitest (TypeScript), `luacov` (Lua).
 
 ## Judge a test by reading it
 
