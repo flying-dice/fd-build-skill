@@ -69,10 +69,11 @@ saved baselines compared before and after every change, and gates that warn (for
 fail (over 1.5x). Report the numbers with the change, and know whether the baseline is one people actually use.
 Avoid per-item conversion overhead. [Performance](references/performance.md)
 
-Timing a user cares about is a feature, not a side lane: write the expectation as a scenario in the user's voice
-("I get the answer within 200 ms"), with an explicit budget asserted by the same runner, tagged to the criterion it
-belongs to. Derive each budget from a measurement (for example 5x the accepted median, never below 100 ms) and name
-its source beside it, so it holds on shared runners and still catches a real regression. [Executable specs](references/specs.md#timing-is-a-feature)
+Performance is an acceptance criterion, not a side lane: the story stays generic ("As a user I want a performant
+JSON encoder") and its criteria state the bound relative to the pinned reference ("responds within 1.5x of the
+OpenResty reference; above 1.1x warns"). A feature scenario checks that criterion from the paired bench report, as the
+neoc module kit's standard performance feature does. No absolute millisecond budgets: they flake on shared runners and
+say nothing about the alternative the user would pick. [Executable specs](references/specs.md#performance-is-an-acceptance-criterion)
 
 ### UIs: atomic design, stories, test ids
 

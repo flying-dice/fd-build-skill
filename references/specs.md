@@ -122,28 +122,33 @@ knows how to reach the capability, and it reaches it only from outside.
   bad step. Keep step code small and boring; logic of its own (parsing, retries, waiting) goes in plain helpers.
 - A flaky scenario is a broken scenario: find the race or the shared state. Do not retry until green.
 
-## Timing is a feature
+## Performance is an acceptance criterion
 
-A response time the user would notice is part of the story, so it is specified like any other behaviour: as a scenario,
-in the user's voice, with an explicit budget the runner asserts.
+The story says what the user wants ("As a module user I want a performant JSON encoder, so that …"); how performant is
+one of its acceptance criteria, written in fd-plan's vault and relative to the pinned reference the user would otherwise
+pick:
+
+- "Encoding the 4 KB and 512 KB documents takes at most 1.5x the time OpenResty's cjson takes; above 1.1x the run warns."
+
+The feature carries one scenario (or outline row) per gated operation, tagged with that criterion, and checks it from the
+paired bench report (same runner, same machine, rotated trials), never from a wall-clock number measured in the scenario:
 
 ```gherkin
-@ac-2
-Scenario: The health check answers quickly
-  When I ask the node whether it is healthy
-  Then it answers within 200 ms
+@ac-4 @bench
+Scenario Outline: Encoding stays within reach of OpenResty's cjson
+  Given the bench report for <operation>
+  Then it takes at most 1.5 times the reference's time
+  And above 1.1 times it warns
 ```
 
-- Tag the budget with the criterion whose workload it measures, so the inventory shows that criterion as timed.
-- Derive the budget from a measurement, not a guess: for example `ceil(5 x accepted median)`, never below 100 ms (for
-  a UI, from the action to the visible result). Name the source next to the budget (a comment with the run or reference
-  it came from). Generous enough to hold on shared runners, tight enough to catch an order-of-magnitude regression.
-- When a spec moves from an old suite that was timed, its timing moves with it as budgets; a migrated story must not
-  end up untimed.
-- Budgets are the user-facing floor. Deeper performance work (instruction counts, references, baselines) stays in the
-  performance loop: [Performance](performance.md).
-- Runners: Karate API `* assert responseTime < 200`; Karate UI, timestamps around the action and its wait; cucumber-rs,
-  a reusable `Then it finishes within {int} ms` step that reads the child's wall time from the World.
+- The bounds are the kit's gate: fail above 1.5x, warn above 1.1x the reference (stricter is allowed, looser is not).
+- The reference is pinned and one people actually use (see [Performance](performance.md)); the criterion names it.
+- No absolute millisecond budgets: they flake on shared runners and don't say whether the user would be better off
+  with the alternative.
+- When a spec moves from an old suite that was timed, its performance moves with it as these criteria; a migrated story
+  must not end up without one where a reference exists.
+- The neoc module kit implements this as its standard `performance.feature` reading `bench.json` with `max_ratio` and
+  `warn_ratio` from `kit.toml`.
 
 ## Coverage through the features
 
