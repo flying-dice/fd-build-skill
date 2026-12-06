@@ -91,26 +91,32 @@ mirror state into), named in the script.
 
 ## Playwright for behaviour
 
-Playwright drives the built app in a real browser for end-to-end behaviour: the user stories of the product, run
-against the shipped build served the way users get it.
+Playwright drives the built app in a real browser for end-to-end behaviour. The product's user stories are `.feature`
+files made from the plan ([Executable specs](specs.md)); their steps use Playwright against the shipped build served
+the way users get it ([setup](spec-frameworks.md#cucumber-js-with-playwright-web-uis)). The Gherkin stays in the
+user's words; test ids appear only in the step code.
 
 - Select with `page.getByTestId()` only (Playwright's default test id attribute is `data-testid`; do not change it).
   No `page.locator('.class')`, no `getByText` to find, no XPath, no `nth-child`.
 - Use web-first assertions (`await expect(locator).toHaveText(...)`, `toBeVisible`, `toHaveAttribute`) that wait; no
   fixed sleeps.
-- Each test sets up its own data through the app's API or fixtures and does not depend on another test's leftovers.
+- Each scenario sets up its own data through the app's API or fixtures and does not depend on another test's leftovers.
 - Run in CI with traces on first retry, and keep the trace and screenshot of a failure as artifacts.
 - Cover each state the stories cover that a user can reach end to end, and the journeys across pages.
 
-```ts
-import { test, expect } from '@playwright/test';
+```gherkin
+Scenario: A person accepts a held release
+  Given the release "v1.2.0" of "notes" is held for approval
+  When I accept the held release "v1.2.0"
+  Then release "v1.2.0" is live
+```
 
-test('a person can accept a held release', async ({ page }) => {
-  await page.goto('/projects/notes');
-  const row = page.getByTestId('releases-row-v1-2-0');
-  await expect(row).toHaveAttribute('data-held', 'true');
-  await page.getByTestId('releases-row-v1-2-0-accept').click();
-  await expect(row).toHaveAttribute('data-held', 'false');
+```ts
+When('I accept the held release {string}', async function (tag: string) {
+  await this.page.getByTestId(`releases-row-${slug(tag)}-accept`).click();
+});
+Then('release {string} is live', async function (tag: string) {
+  await expect(this.page.getByTestId(`releases-row-${slug(tag)}`)).toHaveAttribute('data-live', 'true');
 });
 ```
 

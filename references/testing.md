@@ -7,9 +7,9 @@ and its scenarios give concrete inputs and real outputs. Writing tests per funct
 implementation you happen to have; writing them per story tests the promise, and survives a rewrite.
 
 - Write or change the story first, run it and see it fail, then implement.
-- For a Gherkin spec, follow the [executable-specs](https://github.com/flying-dice/executable-specs-skill) skill
-  (runner per surface, layout, step rules). For a UI, the component stories and Playwright tests are the spec
-  ([UI](ui.md)).
+- The stories are `.feature` files made from the plan's acceptance criteria, with the runner, layout and step rules
+  in [Executable specs](specs.md). For a UI, the features drive the built app through Playwright, and the component
+  stories in Storybook specify each component's states ([UI](ui.md)).
 - **Complete stories exercise every line.** When the black-box gate below finds an unrun line, either a story is
   missing (add it) or the line serves nobody (delete it). Do not keep defensive branches nothing can reach.
 

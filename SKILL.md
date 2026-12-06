@@ -1,6 +1,6 @@
 ---
 name: fd-build
-description: Build code the flying-dice way, writing, testing, tuning and reviewing it in any language (Rust, TypeScript, Luau/Lua, Svelte and others). One source of truth, fully typed APIs, typed errors, behaviour specified by user stories with 100% line coverage measured black box and white box, performance baselines with warn/fail gates, atomic-design UIs with Storybook stories and Playwright tests that select by data-testid, and a scored clean-code review. Use when writing or changing code, adding a UI component, setting up tests, CI or benchmarks, or reviewing a change before pushing.
+description: Build code the flying-dice way, in any language (Rust, TypeScript, Luau/Lua, Svelte and others). Starts by turning the plan's user stories and acceptance criteria into Gherkin .feature files run against the built artifact as a black box, then one source of truth, fully typed APIs, typed errors, 100% line coverage measured black box and white box, performance baselines with warn/fail gates, atomic-design UIs with Storybook stories and Playwright steps that select by data-testid, and a scored clean-code review. Use when writing or changing code or .feature files, adding a UI component, setting up tests, specs, CI or benchmarks, or reviewing a change before pushing.
 ---
 
 # fd-build
@@ -13,8 +13,10 @@ detail. Read only the references the change touches.
 1. **Read first.** The requirements the change serves (stories, acceptance criteria, decisions; the
    `fd-plan` skill describes a vault), the neighbouring code, the project's language versions and its
    checks. Existing code is evidence of what ships today, not of what is right.
-2. **Say it first.** Add or change the user story or scenario that describes the behaviour and watch it fail. A bug
-   fix starts with the check that reproduces it. [Testing](references/testing.md)
+2. **Write the features from the plan, before the code.** Take the user stories and acceptance criteria (written
+   with `fd-plan`) and write or change the `.feature` files: one feature per story in the user's voice, each
+   acceptance criterion as one or more scenarios, run against the built artifact as a black box. Run them and watch
+   them fail. A bug fix starts with the scenario that reproduces it. [Executable specs](references/specs.md)
 3. **Record baselines** for anything on a measured path before touching it. [Performance](references/performance.md)
 4. **Make the change** in the project's idiom, smallest unit first: build and test the one package, crate or module
    that holds the change while iterating, and run the whole-repository checks once at the end.
@@ -54,11 +56,11 @@ Prefer the dependency's own fast representation over generic bridges in hot path
 
 ### Specify by user story, cover every line
 
-Behaviour is specified as user stories run against the shipped artifact as a black box in its real runtime, never
+Behaviour is specified as Gherkin `.feature` files made from the plan's stories and acceptance criteria, run against the shipped artifact as a black box in its real runtime, never
 through a bespoke harness. Complete stories exercise every line: a line no story reaches is a missing story or dead
 code. Two gates, both 100% of lines: black box (the built artifact through the real host) and white box (unit tests
 kept beside the code in separate files excluded from coverage). Do not write defensive branches nothing can reach;
-assert the invariant instead. Gherkin specs follow the `executable-specs` skill. [Testing](references/testing.md)
+assert the invariant instead. [Executable specs](references/specs.md), [Testing](references/testing.md)
 
 ### Performance-aware by default
 
@@ -96,6 +98,7 @@ Small, focused commits whose messages say why. CI green on one commit before rel
 | Luau, Lua | [luau.md](references/luau.md) |
 | Svelte | [svelte.md](references/svelte.md), plus TypeScript and [UI](references/ui.md) |
 | Any other UI framework | [UI](references/ui.md), plus its language |
+| `.feature` files and their steps | [specs.md](references/specs.md), [spec-frameworks.md](references/spec-frameworks.md) |
 
 For other languages, apply the rules through their native idioms.
 
