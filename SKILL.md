@@ -69,6 +69,11 @@ saved baselines compared before and after every change, and gates that warn (for
 fail (over 1.5x). Report the numbers with the change, and know whether the baseline is one people actually use.
 Avoid per-item conversion overhead. [Performance](references/performance.md)
 
+Timing a user cares about is a feature, not a side lane: write the expectation as a scenario in the user's voice
+("I get the answer within 200 ms"), with an explicit budget asserted by the same runner, tagged to the criterion it
+belongs to. Derive each budget from a measurement (for example 5x the accepted median, never below 100 ms) and name
+its source beside it, so it holds on shared runners and still catches a real regression. [Executable specs](references/specs.md#timing-is-a-feature)
+
 ### UIs: atomic design, stories, test ids
 
 Components are atoms, molecules, organisms, templates and pages; a level uses only lower levels, and atoms and

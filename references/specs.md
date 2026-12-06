@@ -122,6 +122,29 @@ knows how to reach the capability, and it reaches it only from outside.
   bad step. Keep step code small and boring; logic of its own (parsing, retries, waiting) goes in plain helpers.
 - A flaky scenario is a broken scenario: find the race or the shared state. Do not retry until green.
 
+## Timing is a feature
+
+A response time the user would notice is part of the story, so it is specified like any other behaviour: as a scenario,
+in the user's voice, with an explicit budget the runner asserts.
+
+```gherkin
+@ac-2
+Scenario: The health check answers quickly
+  When I ask the node whether it is healthy
+  Then it answers within 200 ms
+```
+
+- Tag the budget with the criterion whose workload it measures, so the inventory shows that criterion as timed.
+- Derive the budget from a measurement, not a guess: for example `ceil(5 x accepted median)`, never below 100 ms (for
+  a UI, from the action to the visible result). Name the source next to the budget (a comment with the run or reference
+  it came from). Generous enough to hold on shared runners, tight enough to catch an order-of-magnitude regression.
+- When a spec moves from an old suite that was timed, its timing moves with it as budgets; a migrated story must not
+  end up untimed.
+- Budgets are the user-facing floor. Deeper performance work (instruction counts, references, baselines) stays in the
+  performance loop: [Performance](performance.md).
+- Runners: Karate API `* assert responseTime < 200`; Karate UI, timestamps around the action and its wait; cucumber-rs,
+  a reusable `Then it finishes within {int} ms` step that reads the child's wall time from the World.
+
 ## Coverage through the features
 
 The stories are complete when running the features against the built artifact reaches every line of the capability's
