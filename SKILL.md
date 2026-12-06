@@ -1,0 +1,105 @@
+---
+name: fd-coding
+description: Write, test, tune and review code the flying-dice way, in any language (Rust, TypeScript, Luau/Lua, Svelte and others). One source of truth, fully typed APIs, typed errors, behaviour specified by user stories with 100% line coverage measured black box and white box, performance baselines with warn/fail gates, atomic-design UIs with Storybook stories and Playwright tests that select by data-testid, and a scored clean-code review. Use when writing or changing code, adding a UI component, setting up tests, CI or benchmarks, or reviewing a change before pushing.
+---
+
+# fd-coding
+
+Rules for writing code that stays correct, fast and easy to change. Each rule says why; the references hold the
+detail. Read only the references the change touches.
+
+## Work a change
+
+1. **Read first.** The requirements the change serves (stories, acceptance criteria, decisions; the
+   `product-requirements` skill describes a vault), the neighbouring code, the project's language versions and its
+   checks. Existing code is evidence of what ships today, not of what is right.
+2. **Say it first.** Add or change the user story or scenario that describes the behaviour and watch it fail. A bug
+   fix starts with the check that reproduces it. [Testing](references/testing.md)
+3. **Record baselines** for anything on a measured path before touching it. [Performance](references/performance.md)
+4. **Make the change** in the project's idiom, smallest unit first: build and test the one package, crate or module
+   that holds the change while iterating, and run the whole-repository checks once at the end.
+5. **Check it:** format, lint with warnings as errors, typecheck, both coverage gates, the black-box spec, the
+   performance comparison, drift checks on generated files, and for a UI the stories and the Playwright suite.
+6. **Review it** against the clean-code principles and tag what remains. [Review](references/review.md)
+7. **Report it** faithfully: what changed and why, the checks run and their results, coverage figures, performance
+   numbers before and after, and anything left undone or uncertain. [Delivery](references/delivery.md)
+
+A change is done when every check above passes, or a failure is reported with its reason. Never report done on the
+strength of a check that did not run.
+
+## Rules
+
+### One source of truth
+
+Every fact (shared code, a constant, a version pin, a schema, a type) lives in one versioned place, and everything
+else imports or derives it. A repository never restates another system's facts: copying a constant means it will
+drift, so import it. Generated artifacts (type declarations, schemas, clients, docs tables) are produced from their
+source and CI fails when the committed copy drifts. Enforce DRY with checks in CI, not by asking reviewers to notice.
+[One source of truth](references/single-source.md)
+
+### Types and errors
+
+Every API surface is fully typed: parameters, options, returns, stream items and error kinds, with no `any` unless
+the data is genuinely shapeless, and then a comment says why. Types are read from code, never written as strings
+beside it. Errors follow one model: **wrong usage raises** (a caller bug), **bad content returns a typed error value**
+(input, I/O, the network: things that will happen), **panics only on broken invariants**. Validate what crosses a
+boundary before trusting its type. [Types and errors](references/types-and-errors.md)
+
+### Architecture
+
+Dependencies point inward: domain logic owns its models and ports and knows nothing of frameworks or I/O; adapters
+implement ports; composition roots wire them. Keep business rules out of UI and out of catch-all `util` modules.
+Prefer the dependency's own fast representation over generic bridges in hot paths. [Architecture](references/architecture.md)
+
+### Specify by user story, cover every line
+
+Behaviour is specified as user stories run against the shipped artifact as a black box in its real runtime, never
+through a bespoke harness. Complete stories exercise every line: a line no story reaches is a missing story or dead
+code. Two gates, both 100% of lines: black box (the built artifact through the real host) and white box (unit tests
+kept beside the code in separate files excluded from coverage). Do not write defensive branches nothing can reach;
+assert the invariant instead. Gherkin specs follow the `executable-specs` skill. [Testing](references/testing.md)
+
+### Performance-aware by default
+
+Every measured path has a pinned reference, deterministic instruction counts for decisions (wall clock is noisy),
+saved baselines compared before and after every change, and gates that warn (for example over 1.1x the reference) and
+fail (over 1.5x). Report the numbers with the change, and know whether the baseline is one people actually use.
+Avoid per-item conversion overhead. [Performance](references/performance.md)
+
+### UIs: atomic design, stories, test ids
+
+Components are atoms, molecules, organisms, templates and pages; a level uses only lower levels, and atoms and
+molecules hold no business logic. Every component has Storybook stories for each state a person can meet (empty,
+loading, error, populated, disabled, longest content): the stories are its spec and its catalogue. Playwright tests
+behaviour and selects elements only by `data-testid`, never by text, CSS class or DOM shape; every interactive
+element and assertion target has a test id, and roles and labels for accessibility beside it. [UI](references/ui.md)
+
+### Measure, verify, report
+
+Measure before claiming a speed-up, a fix or a cause. Prove a new test can fail by breaking the code once and
+watching it go red. Report outcomes as they are, including the ones that did not go to plan.
+
+### Commits and releases
+
+Small, focused commits whose messages say why. CI green on one commit before releasing it; tags only on green main.
+[Delivery](references/delivery.md)
+
+## Languages
+
+| Code | Reference |
+| --- | --- |
+| Rust | [rust.md](references/rust.md) |
+| TypeScript, JavaScript | [typescript.md](references/typescript.md) |
+| Luau, Lua | [luau.md](references/luau.md) |
+| Svelte | [svelte.md](references/svelte.md), plus TypeScript and [UI](references/ui.md) |
+| Any other UI framework | [UI](references/ui.md), plus its language |
+
+For other languages, apply the rules through their native idioms.
+
+## Keep this skill current
+
+This skill is shared memory. When a piece of work changes a process or turns up a finding the next person needs (a
+pitfall, a measured cost, a gate that caught something), update the skill in its own repository,
+[flying-dice/fd-coding-skill](https://github.com/flying-dice/fd-coding-skill), never inside a project's submodule.
+Keep it to what has been done: every rule must have been applied on real code. Push to `main`, then bump the
+submodule in the project you are working in (`git submodule update --remote .agents/skills/fd-coding`).
