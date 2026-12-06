@@ -20,7 +20,8 @@ detail. Read only the references the change touches.
    that holds the change while iterating, and run the whole-repository checks once at the end.
 5. **Check it:** format, lint with warnings as errors, typecheck, both coverage gates, the black-box spec, the
    performance comparison, drift checks on generated files, and for a UI the stories and the Playwright suite.
-6. **Review it** against the clean-code principles and tag what remains. [Review](references/review.md)
+6. **Review it** against the clean-code principles and tag what remains. [Review](references/review.md) Before
+   asking for review, self-review the change with the `fd-review` skill, the same checklist reviewers use.
 7. **Report it** faithfully: what changed and why, the checks run and their results, coverage figures, performance
    numbers before and after, and anything left undone or uncertain. [Delivery](references/delivery.md)
 
@@ -76,8 +77,10 @@ element and assertion target has a test id, and roles and labels for accessibili
 
 ### Measure, verify, report
 
-Measure before claiming a speed-up, a fix or a cause. Prove a new test can fail by breaking the code once and
-watching it go red. Report outcomes as they are, including the ones that did not go to plan.
+Measure before claiming a speed-up, a fix or a cause. Judge a test by reading it: it must assert the reported
+behaviour (an assertion that would still hold with the defect present is a bad test) and reach the call site where
+the behaviour lives, not a helper beside it. No mutation testing: it slows iteration and the pipeline. Report outcomes
+as they are, including the ones that did not go to plan.
 
 ### Commits and releases
 

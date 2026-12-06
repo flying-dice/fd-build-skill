@@ -57,11 +57,21 @@ CI holds both on every change. A gate under 100% fails the change; it is not a n
 Tools, as examples: `cargo llvm-cov` (Rust, both gates: `--lib` for units, an instrumented build for the black box),
 `c8`/`v8` or `istanbul` via Vitest or Playwright (TypeScript), `luacov` (Lua).
 
-## Prove a test can fail
+## Judge a test by reading it
 
-A test that has never failed has not been shown to test anything. After writing one, break the code it covers once
-(invert a condition, return early, delete the line), run it, see it fail for the right reason, then restore the code.
-Do the same for a new gate or check: feed it a known violation once.
+A test is good when, read on its own, it would fail if the behaviour it names were broken:
+
+- **It asserts the reported behaviour.** The result a user sees, the value returned, the error raised. An assertion
+  that would still hold with the defect present (checking an attribute is set, a tautology, a mocked-out subject, "did
+  not throw") is a bad test.
+- **It reaches the call site where the behaviour lives**: through the public surface, or the function the defect was
+  in, not a helper beside it or a fixture that skips the branch.
+- **A list or rule is tested from both sides**: an allow-list test also shows an unlisted entry is rejected.
+- **The harness can express the failure**: layout, focus and keyboard behaviour need a real browser, not a DOM shim.
+
+No mutation testing, and no re-running tests against deliberately altered code: it slows iteration and the pipeline,
+and reading the test answers the same question. A new behaviour and each fixed defect get a test that meets the
+points above; the coverage gates show the rest of the code is reached.
 
 ## Keep the spec green and strict
 

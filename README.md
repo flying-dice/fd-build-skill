@@ -19,8 +19,8 @@ a rule with the reason for it. It tells an agent how to
   `data-testid`, and accessible roles and labels;
 - review a change against eight clean-code principles (SRP, DRY, NAMING, COUPLING, DEAD, KISS, BOUNDARY, PANIC) and
   tag what remains as scored `TODO: clean-code` markers, cleared one per pass;
-- measure before claiming, prove tests can fail, report outcomes faithfully, keep commits small with messages that
-  say why, and release only green commits on main;
+- measure before claiming, judge tests by reading them (no mutation testing), report outcomes faithfully, keep
+  commits small with messages that say why, and release only green commits on main;
 - keep the skill itself current as processes change and findings come in.
 
 [`SKILL.md`](SKILL.md) is the skill; [`references/`](references) holds the detail it links to: `review.md`,
@@ -28,7 +28,8 @@ a rule with the reason for it. It tells an agent how to
 and one per language, `rust.md`, `typescript.md`, `luau.md` and `svelte.md`. It pairs with the
 [executable-specs](https://github.com/flying-dice/executable-specs-skill) skill for Gherkin specs and the
 [product-requirements](https://github.com/flying-dice/product-requirements-skill) skill for the stories a change
-serves.
+serves, and with the [fd-review](https://github.com/flying-dice/fd-review-skill) skill for reviewing a pull or merge
+request against them.
 
 ## Install it in a project
 

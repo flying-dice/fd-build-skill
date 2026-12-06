@@ -4,8 +4,8 @@
 
 - **Measure before claiming.** A speed-up needs before and after numbers; a fix needs the failing check that now
   passes; a cause needs the experiment that isolates it. "Should be faster" and "probably fixed" are not results.
-- **Verify the verifier.** Prove a new test can fail by breaking the code once (see
-  [Testing](testing.md#prove-a-test-can-fail)); prove a new gate catches a known violation.
+- **Read the tests.** A test counts as evidence only if it asserts the behaviour at the real call site (see
+  [Testing](testing.md#judge-a-test-by-reading-it)). No mutation testing.
 - **Report faithfully.** State what was done, which checks ran and their actual results, the numbers, and what was
   not done or did not work. A failed check is reported as failed, with its output, never summarised as passing.
   Do not describe a check you did not run.
