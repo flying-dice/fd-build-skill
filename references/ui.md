@@ -47,7 +47,7 @@ import type { Meta, StoryObj } from '@storybook/your-framework';
 import { expect, userEvent, within } from 'storybook/test'; // '@storybook/test' before Storybook 9
 import { CopyField } from './CopyField';
 
-const meta = { component: CopyField, args: { value: 'npm i fd-coding', testid: 'copy-field' } } satisfies Meta<typeof CopyField>;
+const meta = { component: CopyField, args: { value: 'npm i left-pad', testid: 'copy-field' } } satisfies Meta<typeof CopyField>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

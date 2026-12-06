@@ -1,9 +1,9 @@
 ---
-name: fd-coding
-description: Write, test, tune and review code the flying-dice way, in any language (Rust, TypeScript, Luau/Lua, Svelte and others). One source of truth, fully typed APIs, typed errors, behaviour specified by user stories with 100% line coverage measured black box and white box, performance baselines with warn/fail gates, atomic-design UIs with Storybook stories and Playwright tests that select by data-testid, and a scored clean-code review. Use when writing or changing code, adding a UI component, setting up tests, CI or benchmarks, or reviewing a change before pushing.
+name: fd-build
+description: Build code the flying-dice way, writing, testing, tuning and reviewing it in any language (Rust, TypeScript, Luau/Lua, Svelte and others). One source of truth, fully typed APIs, typed errors, behaviour specified by user stories with 100% line coverage measured black box and white box, performance baselines with warn/fail gates, atomic-design UIs with Storybook stories and Playwright tests that select by data-testid, and a scored clean-code review. Use when writing or changing code, adding a UI component, setting up tests, CI or benchmarks, or reviewing a change before pushing.
 ---
 
-# fd-coding
+# fd-build
 
 Rules for writing code that stays correct, fast and easy to change. Each rule says why; the references hold the
 detail. Read only the references the change touches.
@@ -11,7 +11,7 @@ detail. Read only the references the change touches.
 ## Work a change
 
 1. **Read first.** The requirements the change serves (stories, acceptance criteria, decisions; the
-   `product-requirements` skill describes a vault), the neighbouring code, the project's language versions and its
+   `fd-plan` skill describes a vault), the neighbouring code, the project's language versions and its
    checks. Existing code is evidence of what ships today, not of what is right.
 2. **Say it first.** Add or change the user story or scenario that describes the behaviour and watch it fail. A bug
    fix starts with the check that reproduces it. [Testing](references/testing.md)
@@ -103,6 +103,6 @@ For other languages, apply the rules through their native idioms.
 
 This skill is shared memory. When a piece of work changes a process or turns up a finding the next person needs (a
 pitfall, a measured cost, a gate that caught something), update the skill in its own repository,
-[flying-dice/fd-coding-skill](https://github.com/flying-dice/fd-coding-skill), never inside a project's submodule.
+[flying-dice/fd-build-skill](https://github.com/flying-dice/fd-build-skill), never inside a project's submodule.
 Keep it to what has been done: every rule must have been applied on real code. Push to `main`, then bump the
-submodule in the project you are working in (`git submodule update --remote .agents/skills/fd-coding`).
+submodule in the project you are working in (`git submodule update --remote .agents/skills/fd-build`).

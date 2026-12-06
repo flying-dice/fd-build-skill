@@ -1,8 +1,8 @@
-# fd-coding-skill
+# fd-build-skill
 
-The `fd-coding` agent skill.
+The `fd-build` agent skill.
 
-A general-purpose agent skill for writing, testing, tuning and reviewing code in any language: Rust, TypeScript,
+The build skill of the [fd skills](#the-fd-skills). A general-purpose agent skill for writing, testing, tuning and reviewing code in any language: Rust, TypeScript,
 Luau and Lua, Svelte and other UI frameworks. It holds the practices flying-dice projects have learned, each stated as
 a rule with the reason for it. It tells an agent how to
 
@@ -25,11 +25,30 @@ a rule with the reason for it. It tells an agent how to
 
 [`SKILL.md`](SKILL.md) is the skill; [`references/`](references) holds the detail it links to: `review.md`,
 `single-source.md`, `types-and-errors.md`, `architecture.md`, `testing.md`, `performance.md`, `ui.md`, `delivery.md`,
-and one per language, `rust.md`, `typescript.md`, `luau.md` and `svelte.md`. It pairs with the
-[executable-specs](https://github.com/flying-dice/executable-specs-skill) skill for Gherkin specs and the
-[product-requirements](https://github.com/flying-dice/product-requirements-skill) skill for the stories a change
-serves, and with the [fd-review](https://github.com/flying-dice/fd-review-skill) skill for reviewing a pull or merge
-request against them.
+and one per language, `rust.md`, `typescript.md`, `luau.md` and `svelte.md`. It uses the
+[executable-specs](https://github.com/flying-dice/executable-specs-skill) skill for Gherkin specs.
+
+## The fd skills
+
+Three skills that work as one: plan, build, review.
+
+- [fd-plan](https://github.com/flying-dice/fd-plan-skill): what to build: product requirements, user stories, acceptance criteria, designs and decisions in a linked requirements vault.
+- [fd-build](https://github.com/flying-dice/fd-build-skill) (this skill): how to build it: the coding standard, per-language rules, testing and coverage, performance, and UIs with atomic design, Storybook, Playwright and `data-testid`s.
+- [fd-review](https://github.com/flying-dice/fd-review-skill): whether it is ready: one checklist for the author and the reviewer of a pull or merge request, reporting only high-value findings.
+
+Stories written with fd-plan are what fd-build specifies and tests, and what fd-review checks a change against.
+To install all three in a project:
+
+```sh
+mkdir -p .claude/skills
+for s in plan build review; do
+  git submodule add https://github.com/flying-dice/fd-$s-skill.git .agents/skills/fd-$s
+  ln -s ../../.agents/skills/fd-$s .claude/skills/fd-$s
+done
+git add .gitmodules .agents/skills .claude/skills
+git commit -m "Add the fd-plan, fd-build and fd-review skills"
+```
+
 
 ## Install it in a project
 
@@ -37,11 +56,11 @@ The repository is one skill. Add it as a submodule in the shared skills folder, 
 link it for Claude Code, which reads `.claude/skills`:
 
 ```sh
-git submodule add https://github.com/flying-dice/fd-coding-skill.git .agents/skills/fd-coding
+git submodule add https://github.com/flying-dice/fd-build-skill.git .agents/skills/fd-build
 mkdir -p .claude/skills
-ln -s ../../.agents/skills/fd-coding .claude/skills/fd-coding
-git add .gitmodules .agents/skills/fd-coding .claude/skills/fd-coding
-git commit -m "Add the fd-coding skill"
+ln -s ../../.agents/skills/fd-build .claude/skills/fd-build
+git add .gitmodules .agents/skills/fd-build .claude/skills/fd-build
+git commit -m "Add the fd-build skill"
 ```
 
 Agents that read `.agents/skills` (Codex and others) find it there; Claude Code finds it through the link.
@@ -52,7 +71,7 @@ Anyone cloning the project gets the skill with
 ```sh
 git clone --recurse-submodules <project repository>
 # or, in an existing clone
-git submodule update --init .agents/skills/fd-coding
+git submodule update --init .agents/skills/fd-build
 ```
 
 ## Update it
@@ -60,9 +79,9 @@ git submodule update --init .agents/skills/fd-coding
 A project pins one commit of the skill. To move it to the latest:
 
 ```sh
-git submodule update --remote .agents/skills/fd-coding
-git add .agents/skills/fd-coding
-git commit -m "Update the fd-coding skill"
+git submodule update --remote .agents/skills/fd-build
+git add .agents/skills/fd-build
+git commit -m "Update the fd-build skill"
 ```
 
 To pick up a pin someone else committed, run `git pull` and then `git submodule update`.
@@ -70,9 +89,9 @@ To pick up a pin someone else committed, run `git pull` and then `git submodule 
 ## Remove it
 
 ```sh
-git rm .agents/skills/fd-coding .claude/skills/fd-coding
-rm -rf .git/modules/.agents/skills/fd-coding
-git commit -m "Remove the fd-coding skill"
+git rm .agents/skills/fd-build .claude/skills/fd-build
+rm -rf .git/modules/.agents/skills/fd-build
+git commit -m "Remove the fd-build skill"
 ```
 
 ## Change the skill
