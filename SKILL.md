@@ -22,6 +22,10 @@ detail. Read only the references the change touches.
    that holds the change while iterating, and run the whole-repository checks once at the end.
 5. **Check it:** format, lint with warnings as errors, typecheck, both coverage gates, the black-box spec, the
    performance comparison, drift checks on generated files, and for a UI the stories and the Karate UI features.
+   Run them locally: every step CI will run for this change, on every platform this machine can reach. For example,
+   on Windows run the Linux jobs and container builds in WSL 2 and the Windows ones on the host; on a Mac run
+   Linux in a container. Do this before the first push. CI confirms a change; it is not where failures are found.
+   [Delivery](references/delivery.md#run-ci-locally)
 6. **Review it** against the clean-code principles and tag what remains. [Review](references/review.md) Before
    asking for review, self-review the change with the `fd-review` skill, the same checklist reviewers use.
 7. **Report it** faithfully: what changed and why, the checks run and their results, coverage figures, performance
@@ -92,7 +96,13 @@ as they are, including the ones that did not go to plan.
 
 ### Commits and releases
 
-Small, focused commits whose messages say why. CI green on one commit before releasing it; tags only on green main.
+Small, focused commits whose messages say why. Push once, after the local run of every CI step passes. When CI fails
+anyway, reproduce the failure locally, fix it, rerun the local set and push once more. Never debug by pushing and
+waiting for runners. CI green on one commit before releasing it; tags only on green main.
+
+Fix the process and tooling problems a change runs into (a flaky check, a step CI runs that can't run locally, a
+missing guide) in that same change, as boy-scout work. Name them in a "Boy-scout" section of its description. They
+are the exception to keeping a change to its scope; an unrelated feature still gets its own change.
 [Delivery](references/delivery.md)
 
 ## Languages
